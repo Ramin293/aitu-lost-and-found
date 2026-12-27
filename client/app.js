@@ -31,6 +31,10 @@ function showMessage(text, type = 'error') {
   message.hidden = false;
 }
 
+function hideMessage() {
+  message.hidden = true;
+}
+
 // Small helper: textContent keeps user text as plain text, never as HTML
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -111,5 +115,29 @@ filters.search.addEventListener('input', loadItems);
 filters.type.addEventListener('change', loadItems);
 filters.category.addEventListener('change', loadItems);
 filters.status.addEventListener('change', loadItems);
+
+// Create form
+
+const form = document.querySelector('#item-form');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  hideMessage();
+
+  // { type, title, category, location, contact } from the form fields
+  const data = Object.fromEntries(new FormData(form));
+
+  try {
+    await request(API_URL, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    form.reset();
+    showMessage('Item published', 'success');
+    loadItems();
+  } catch (error) {
+    showMessage(error.message);
+  }
+});
 
 loadItems();

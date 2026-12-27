@@ -13,6 +13,43 @@
   </header>
 
   <main class="layout">
+    <section class="panel form-panel">
+      <h2>Post an item</h2>
+      <form id="item-form" class="form">
+        <label>
+          Type
+          <select name="type">
+            <option value="lost">I lost it</option>
+            <option value="found">I found it</option>
+          </select>
+        </label>
+        <label>
+          What is it?
+          <input name="title" placeholder="Black backpack">
+        </label>
+        <label>
+          Category
+          <select name="category">
+            <option value="keys">Keys</option>
+            <option value="documents">Documents</option>
+            <option value="electronics">Electronics</option>
+            <option value="bags">Bags</option>
+            <option value="clothing">Clothing</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>
+          Where?
+          <input name="location" placeholder="Library, 2nd floor">
+        </label>
+        <label>
+          Contact
+          <input name="contact" placeholder="Telegram or phone">
+        </label>
+        <button type="submit" class="button">Publish</button>
+      </form>
+    </section>
+
     <section class="list-section">
       <div class="filters">
         <input id="search" type="search" placeholder="Search by title or place">
