@@ -93,3 +93,18 @@ export function remove(id) {
   items.splice(index, 1);
   return true;
 }
+
+let nextId = items.length + 1;
+
+export function create(data) {
+  const item = {
+    id: nextId,
+    ...data,
+    status: data.status ?? 'open',
+    createdAt: new Date().toISOString(),
+  };
+
+  nextId += 1;
+  items.push(item);
+  return item;
+}

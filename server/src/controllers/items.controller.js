@@ -1,4 +1,4 @@
-import { findAll, findById, remove } from '../models/items.model.js';
+import { create, findAll, findById, remove } from '../models/items.model.js';
 import AppError from '../utils/AppError.js';
 
 // GET /api/items?type=&category=&status=&search=
@@ -28,4 +28,9 @@ export function deleteItem(req, res) {
   }
 
   res.status(204).end();
+}
+
+export function createItem(req, res) {
+  const item = create(req.body);
+  res.status(201).json(item);
 }
