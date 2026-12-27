@@ -14,7 +14,7 @@
 
   <main class="layout">
     <section class="panel form-panel">
-      <h2>Post an item</h2>
+      <h2 id="form-title">Post an item</h2>
       <form id="item-form" class="form">
         <label>
           Type
@@ -46,7 +46,8 @@
           Contact
           <input name="contact" placeholder="Telegram or phone">
         </label>
-        <button type="submit" class="button">Publish</button>
+        <button type="submit" id="submit-button" class="button">Publish</button>
+        <button type="button" id="cancel-button" class="button-small" hidden>Cancel</button>
       </form>
     </section>
 

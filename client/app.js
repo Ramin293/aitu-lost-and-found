@@ -29,6 +29,7 @@ function showMessage(text, type = 'error') {
   message.textContent = text;
   message.className = `message message-${type}`;
   message.hidden = false;
+  message.scrollIntoView({ block: 'nearest' });
 }
 
 function hideMessage() {
@@ -67,6 +68,7 @@ function createItemCard(item) {
   const nextStatus = item.status === 'open' ? 'returned' : 'open';
   const actions = createElement('div', 'item-actions');
   actions.append(
+    createButton('Edit', () => startEdit(item)),
     createButton(item.status === 'open' ? 'Returned' : 'Reopen', () => changeStatus(item.id, nextStatus)),
     createButton('Delete', () => deleteItem(item.id))
   );
@@ -163,6 +165,35 @@ filters.status.addEventListener('change', loadItems);
 // Create form
 
 const form = document.querySelector('#item-form');
+const formTitle = document.querySelector('#form-title');
+const submitButton = document.querySelector('#submit-button');
+const cancelButton = document.querySelector('#cancel-button');
+
+let editingId = null;
+
+function startEdit(item) {
+  hideMessage();
+  editingId = item.id;
+
+  for (const name of ['type', 'title', 'category', 'location', 'contact']) {
+    form.elements[name].value = item[name];
+  }
+
+  formTitle.textContent = 'Edit item';
+  submitButton.textContent = 'Save';
+  cancelButton.hidden = false;
+  form.elements.title.focus();
+}
+
+function stopEdit() {
+  editingId = null;
+  form.reset();
+  formTitle.textContent = 'Post an item';
+  submitButton.textContent = 'Publish';
+  cancelButton.hidden = true;
+}
+
+cancelButton.addEventListener('click', stopEdit);
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -170,18 +201,24 @@ form.addEventListener('submit', async (event) => {
 
   // { type, title, category, location, contact } from the form fields
   const data = Object.fromEntries(new FormData(form));
+  submitButton.disabled = true;
 
   try {
-    await request(API_URL, {
-      method: 'POST',
-      body: JSON.stringify(data),
-    });
-    form.reset();
-    showMessage('Item published', 'success');
-    loadItems();
+    if (editingId === null) {
+      await request(API_URL, { method: 'POST', body: JSON.stringify(data) });
+      showMessage('Item published', 'success');
+    } else {
+      await request(`${API_URL}/${editingId}`, { method: 'PATCH', body: JSON.stringify(data) });
+      showMessage('Item updated', 'success');
+    }
+    stopEdit();
   } catch (error) {
     showMessage(error.message);
   }
+
+  submitButton.disabled = false;
+
+  loadItems();
 });
 
 loadItems();
