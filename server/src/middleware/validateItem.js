@@ -53,3 +53,14 @@ export function validateCreate(req, res, next) {
   req.body = checkFields(body);
   next();
 }
+
+export function validateUpdate(req, res, next) {
+  const data = checkFields(req.body ?? {});
+
+  if (Object.keys(data).length === 0) {
+    throw new AppError(400, 'Send at least one field to update');
+  }
+
+  req.body = data;
+  next();
+}

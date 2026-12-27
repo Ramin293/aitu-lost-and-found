@@ -1,4 +1,4 @@
-import { create, findAll, findById, remove } from '../models/items.model.js';
+import { create, findAll, findById, remove, update } from '../models/items.model.js';
 import AppError from '../utils/AppError.js';
 
 // GET /api/items?type=&category=&status=&search=
@@ -33,4 +33,15 @@ export function deleteItem(req, res) {
 export function createItem(req, res) {
   const item = create(req.body);
   res.status(201).json(item);
+}
+
+export function updateItem(req, res) {
+  const id = Number(req.params.id);
+  const item = update(id, req.body);
+
+  if (!item) {
+    throw new AppError(404, 'Item not found');
+  }
+
+  res.status(200).json(item);
 }

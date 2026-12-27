@@ -108,3 +108,13 @@ export function create(data) {
   items.push(item);
   return item;
 }
+
+export function update(id, data) {
+  const item = findById(id);
+
+  if (!item) {
+    return undefined;
+  }
+
+  return Object.assign(item, data);
+}
