@@ -64,7 +64,51 @@ function createItemCard(item) {
     createElement('p', 'item-contact', `Contact: ${item.contact}`)
   );
 
+  const nextStatus = item.status === 'open' ? 'returned' : 'open';
+  const actions = createElement('div', 'item-actions');
+  actions.append(
+    createButton(item.status === 'open' ? 'Returned' : 'Reopen', () => changeStatus(item.id, nextStatus)),
+    createButton('Delete', () => deleteItem(item.id))
+  );
+  card.append(actions);
+
   return card;
+}
+
+function createButton(text, onClick) {
+  const button = createElement('button', 'button-small', text);
+  button.type = 'button';
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+async function changeStatus(id, status) {
+  hideMessage();
+
+  try {
+    await request(`${API_URL}/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+    showMessage('Status updated', 'success');
+  } catch (error) {
+    showMessage(error.message);
+  }
+
+  loadItems();
+}
+
+async function deleteItem(id) {
+  hideMessage();
+
+  try {
+    await request(`${API_URL}/${id}`, { method: 'DELETE' });
+    showMessage('Item deleted', 'success');
+  } catch (error) {
+    showMessage(error.message);
+  }
+
+  loadItems();
 }
 
 function renderItems(items) {
