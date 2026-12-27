@@ -1,0 +1,18 @@
+{
+  "name": "aitu-lost-and-found-server",
+  "version": "1.0.0",
+  "description": "REST API for AITU Lost and Found: a board of lost and found items on campus",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
