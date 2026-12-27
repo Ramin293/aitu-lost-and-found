@@ -76,13 +76,40 @@ function renderItems(items) {
   }
 }
 
+// Filters
+
+const filters = {
+  search: document.querySelector('#search'),
+  type: document.querySelector('#filter-type'),
+  category: document.querySelector('#filter-category'),
+  status: document.querySelector('#filter-status'),
+};
+
+// Turns the filled filters into "?type=found&search=keys"
+function buildQuery() {
+  const params = new URLSearchParams();
+
+  for (const [name, input] of Object.entries(filters)) {
+    const value = input.value.trim();
+    if (value) params.set(name, value);
+  }
+
+  const query = params.toString();
+  return query ? `?${query}` : '';
+}
+
 async function loadItems() {
   try {
-    const items = await request(API_URL);
+    const items = await request(API_URL + buildQuery());
     renderItems(items);
   } catch (error) {
     showMessage(error.message);
   }
 }
+
+filters.search.addEventListener('input', loadItems);
+filters.type.addEventListener('change', loadItems);
+filters.category.addEventListener('change', loadItems);
+filters.status.addEventListener('change', loadItems);
 
 loadItems();

@@ -14,6 +14,29 @@
 
   <main class="layout">
     <section class="list-section">
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search by title or place">
+        <select id="filter-type">
+          <option value="">Lost and found</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+        </select>
+        <select id="filter-category">
+          <option value="">All categories</option>
+          <option value="keys">Keys</option>
+          <option value="documents">Documents</option>
+          <option value="electronics">Electronics</option>
+          <option value="bags">Bags</option>
+          <option value="clothing">Clothing</option>
+          <option value="other">Other</option>
+        </select>
+        <select id="filter-status">
+          <option value="">Any status</option>
+          <option value="open">Open</option>
+          <option value="returned">Returned</option>
+        </select>
+      </div>
+
       <p id="message" class="message" hidden></p>
 
       <ul id="items" class="items"></ul>
