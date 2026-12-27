@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f4f5f7;
+  color: #1f2328;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+/* Header */
+
+.header {
+  padding: 32px 24px 24px;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.header p {
+  margin: 6px 0 0;
+  opacity: 0.85;
+}
+
+/* Layout */
+
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.list-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e1e4e8;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* Item list */
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.item {
+  background: #fff;
+  border: 1px solid #e1e4e8;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.item-badges {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.badge-lost {
+  background: #fde8e8;
+  color: #b42318;
+}
+
+.badge-found {
+  background: #e3f4ea;
+  color: #157347;
+}
+
+.badge-open {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.badge-returned {
+  background: #eceef1;
+  color: #57606a;
+}
+
+.item-title {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.item-meta,
+.item-contact {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #57606a;
+}
+
+.empty {
+  color: #57606a;
+}
+
+/* Messages from the server */
+
+.message {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.message-error {
+  background: #fde8e8;
+  color: #b42318;
+}
+
+.message-success {
+  background: #e3f4ea;
+  color: #157347;
+}
