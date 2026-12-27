@@ -1,15 +1,12 @@
 # AITU Lost and Found
 
-A web board where AITU students post lost and found items on campus, filter them and mark them as returned.
+A web board where AITU students post lost and found items and mark them as returned.
 
-## Team
+Team: Ramin Smagulov ([@Ramin293](https://github.com/Ramin293)), Arnur Kozhabergen ([@arnur-kozhabergen](https://github.com/arnur-kozhabergen))
 
-- Ramin — [@Ramin293](https://github.com/Ramin293)
-- Arnur — [@arnur-kozhabergen](https://github.com/arnur-kozhabergen)
+## Run
 
-## Getting started
-
-Requirements: Node.js 22 or newer and npm.
+Node.js 22 or newer.
 
 ```bash
 cd server
@@ -17,26 +14,47 @@ npm ci
 npm run dev
 ```
 
-The server starts on port 3000 and serves both the API and the client: open http://localhost:3000.
+Open http://localhost:3000. Set `PORT` to use another port.
 
-To use another port, set the `PORT` environment variable, for example `PORT=4000 npm run dev`.
+## Endpoints
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | starts the server with `node --watch`, restarting it on every save |
-| `npm start` | starts the server without watching |
+| Method | Path | Body | Success | Errors |
+| --- | --- | --- | --- | --- |
+| GET | `/api/items` | - | 200 | 500 |
+| GET | `/api/items/:id` | - | 200 | 400, 404, 500 |
+| POST | `/api/items` | `type`, `title`, `category`, `location`, `contact` | 201 | 400, 500 |
+| PATCH | `/api/items/:id` | any of the fields above or `status` | 200 | 400, 404, 500 |
+| DELETE | `/api/items/:id` | - | 204 | 400, 404, 500 |
 
-## Folder structure
+List filters: `type`, `category`, `status`, `search`. `type` is `lost` or `found`, `status` is `open` or `returned`.
+
+## Folders
 
 ```
-client/                 frontend: plain HTML, CSS and JavaScript, served by Express
-server/
-  src/
-    app.js              builds the Express app: middleware, routes, error handlers
-    server.js           starts the app with app.listen on PORT
-    routes/             connects URLs to controller functions
-    controllers/        reads the request, calls the model, sends the response
-    models/             the items array and the functions that read and change it
-    middleware/         request checks, the logger, 404 and error handlers
-    utils/              AppError: an error that carries an HTTP status code
+client/          web page
+server/src/
+  routes/        connect URLs to controllers
+  controllers/   read the request and send the response
+  models/        items array and functions that use it
+  middleware/    logger, validation, 404 and error handlers
+  utils/         AppError with an HTTP status code
+```
+
+## Example
+
+```bash
+curl http://localhost:3000/api/items/2
+```
+
+```json
+{
+  "id": 2,
+  "title": "Keys with a red keychain",
+  "category": "keys",
+  "location": "Canteen, near the entrance",
+  "contact": "+7 700 000 00 02",
+  "type": "found",
+  "status": "open",
+  "createdAt": "2026-12-21T12:40:00.000Z"
+}
 ```
